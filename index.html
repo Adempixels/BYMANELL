@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>By Manel - صالون نسائي</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Tahoma, Arial, sans-serif;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background: #fff7fc;
+color: #2f2633;
+}
+
+button {
+font-family: inherit;
+}
+
+/* ANIMATION D'OUVERTURE */
+
+#intro {
+position: fixed;
+inset: 0;
+z-index: 9999;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+background: linear-gradient(
+120deg,
+#2563eb,
+#7c3aed,
+#ec4899
+);
+
+background-size: 300% 300%;
+animation: backgroundMove 6s infinite alternate;
+color: white;
+transition: opacity 0.8s, visibility 0.8s;
+}
+
+#intro.hide {
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+}
+
+.intro-content {
+text-align: center;
+animation: introText 1.5s ease;
+}
+
+.intro-content h1 {
+font-size: clamp(55px, 12vw, 110px);
+text-shadow: 0 0 30px white;
+}
+
+.intro-content p {
+font-size: 22px;
+margin-top: 10px;
+}
+
+.loading {
+width: 200px;
+height: 6px;
+background: rgba(255, 255, 255, 0.3);
+border-radius: 50px;
+margin: 30px auto 0;
+overflow: hidden;
+}
+
+.loading span {
+display: block;
+width: 0;
+height: 100%;
+background: white;
+animation: loadingBar 2.5s forwards;
+}
+
+@keyframes backgroundMove {
+from {
+background-position: left;
+}
+
+to {
+background-position: right;
+}
+}
+
+@keyframes introText {
+from {
+opacity: 0;
+transform: translateY(40px);
+}
+
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes loadingBar {
+to {
+width: 100%;
+}
+}
+
+/* NAVIGATION */
+
+nav {
+position: sticky;
+top: 0;
+z-index: 1000;
+
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+
+padding: 15px 7%;
+background: rgba(255, 255, 255, 0.96);
+box-shadow: 0 4px 20px rgba(80, 40, 100, 0.1);
+}
+
+.logo {
+font-size: 28px;
+font-weight: bold;
+color: #7c3aed;
+}
+
+.logo span {
+color: #ec4899;
+}
+
+.nav-buttons {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.nav-buttons button {
+border: none;
+padding: 11px 20px;
+border-radius: 25px;
+cursor: pointer;
+font-weight: bold;
+color: white;
+
+background: linear-gradient(
+135deg,
+#7c3aed,
+#ec4899
+);
+
+transition: 0.3s;
+}
+
+.nav-buttons button:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 18px rgba(124, 58, 237, 0.25);
+}
+
+/* PAGES */
+
+.page {
+display: none;
+min-height: calc(100vh - 75px);
+animation: pageShow 0.5s ease;
+}
+
+.page.active {
+display: block;
+}
+
+@keyframes pageShow {
+from {
+opacity: 0;
+transform: translateY(15px);
+}
+
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* PAGE ACCUEIL */
+
+.hero {
+min-height: calc(100vh - 75px);
+
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 45px;
+
+padding: 60px 8%;
+
+background:
+radial-gradient(
+circle at top left,
+rgba(37, 99, 235, 0.18),
+transparent 30%
+),
+radial-gradient(
+circle at bottom right,
+rgba(236, 72, 153, 0.22),
+transparent 30%
+),
+linear-gradient(
+135deg,
+white,
+#fdf2f8,
+#f3e8ff
+);
+}
+
+.hero-text .women-only {
+display: inline-block;
+padding: 8px 16px;
+border-radius: 30px;
+background: #fce7f3;
+color: #9d174d;
+font-weight: bold;
+margin-bottom: 15px;
+}
+
+.hero-text h1 {
+color: #6d28d9;
+font-size: clamp(50px, 8vw, 90px);
+line-height: 1;
+}
+
+.hero-text h1 span {
+color: #ec4899;
+}
+
+.hero-text h2 {
+font-size: 30px;
+margin-top: 20px;
+color: #2f2633;
+}
+
+.hero-text p {
+margin-top: 20px;
+font-size: 18px;
+line-height: 2;
+color: #6b6474;
+}
+
+.hero-buttons {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-top: 30px;
+}
+
+.main-button {
+border: none;
+padding: 14px 28px;
+border-radius: 30px;
+cursor: pointer;
+font-size: 17px;
+font-weight: bold;
+color: white;
+
+background: linear-gradient(
+135deg,
+#7c3aed,
+#ec4899
+);
+
+transition: 0.3s;
+}
+
+.main-button:hover {
+transform: scale(1.05);
+}
+
+.hero-image img {
+width: 100%;
+height: 560px;
+object-fit: cover;
+
+border-radius: 40px 40px 140px 40px;
+box-shadow: 0 20px 50px rgba(70, 35, 90, 0.2);
+}
+
+/* TITRES */
+
+.section-title {
+text-align: center;
+padding: 55px 20px 30px;
+}
+
+.section-title h2 {
+font-size: 42px;
+color: #6d28d9;
+}
+
+.section-title p {
+color: #6b6474;
+margin-top: 8px;
+}
+
+/* PAGE TARIFS */
+
+#pricesPage {
+padding-bottom: 60px;
+}
+
+.prices-grid {
+width: min(1150px, 92%);
+margin: auto;
+
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+}
+
+.price-card {
+overflow: hidden;
+background: white;
+border-radius: 25px;
+box-shadow: 0 12px 35px rgba(70, 35, 90, 0.12);
+transition: 0.3s;
+}
+
+.price-card:hover {
+transform: translateY(-8px);
+}
+
+.price-card img {
+width: 100%;
+height: 230px;
+object-fit: cover;
+}
+
+.price-content {
+padding: 22px;
+}
+
+.price-top {
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+gap: 10px;
+}
+
+.price-content h3 {
+color: #6d28d9;
+font-size: 23px;
+}
+
+.price {
+background: linear-gradient(
+135deg,
+#7c3aed,
+#ec4899
+);
+
+color: white;
+padding: 6px 12px;
+border-radius: 20px;
+font-weight: bold;
+white-space: nowrap;
+}
+
+.price-content p {
+margin-top: 14px;
+color: #6b6474;
+min-height: 85px;
+}
+
+.price-content button {
+width: 100%;
+margin-top: 18px;
+}
+
+/* PAGE DISPONIBILITÉS */
+
+.availability-container {
+width: min(850px, 92%);
+margin: 20px auto 60px;
+padding: 35px;
+
+background: white;
+border-radius: 28px;
+box-shadow: 0 15px 40px rgba(70, 35, 90, 0.13);
+}
+
+.days-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+}
+
+.day-card {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 15px;
+
+padding: 17px;
+border-radius: 16px;
+background: #faf5ff;
+border: 1px solid #eadcff;
+}
+
+.day-card strong {
+color: #6d28d9;
+}
+
+.available {
+color: #15803d;
+font-weight: bold;
+}
+
+.closed {
+color: #dc2626;
+font-weight: bold;
+}
+
+.reservation-box {
+margin-top: 35px;
+padding-top: 30px;
+border-top: 1px solid #eadcff;
+}
+
+.reservation-box h3 {
+text-align: center;
+color: #6d28d9;
+font-size: 27px;
+margin-bottom: 20px;
+}
+
+.form-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 15px;
+}
+
+input,
+select {
+width: 100%;
+padding: 14px;
+border: 1px solid #dfd4e8;
+border-radius: 13px;
+outline: none;
+background: #fffafd;
+}
+
+input:focus,
+select:focus {
+border-color: #7c3aed;
+box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+}
+
+.full-width {
+grid-column: 1 / -1;
+}
+
+.confirmation {
+display: none;
+margin-top: 18px;
+padding: 15px;
+border-radius: 13px;
+background: #dcfce7;
+color: #166534;
+font-weight: bold;
+text-align: center;
+}
+
+/* FINITION / GALERIE */
+
+.small-gallery {
+padding: 70px 7%;
+background: white;
+}
+
+.small-gallery h2 {
+text-align: center;
+color: #6d28d9;
+font-size: 40px;
+margin-bottom: 30px;
+}
+
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 18px;
+}
+
+.gallery-item {
+position: relative;
+height: 320px;
+border-radius: 23px;
+overflow: hidden;
+}
+
+.gallery-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: 0.5s;
+}
+
+.gallery-item:hover img {
+transform: scale(1.08);
+}
+
+.gallery-item div {
+position: absolute;
+right: 15px;
+left: 15px;
+bottom: 15px;
+
+padding: 12px;
+border-radius: 14px;
+
+background: rgba(25, 20, 30, 0.72);
+color: white;
+text-align: center;
+font-weight: bold;
+}
+
+footer {
+text-align: center;
+background: #17141f;
+color: white;
+padding: 25px;
+}
+
+footer span {
+color: #f9a8d4;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+.hero {
+grid-template-columns: 1fr;
+}
+
+.hero-image {
+order: -1;
+}
+
+.hero-image img {
+height: 430px;
+}
+
+.prices-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+
+@media (max-width: 650px) {
+nav {
+flex-direction: column;
+padding: 12px;
+}
+
+.nav-buttons {
+justify-content: center;
+}
+
+.nav-buttons button {
+padding: 9px 13px;
+font-size: 14px;
+}
+
+.hero {
+padding: 35px 20px 55px;
+}
+
+.hero-image img {
+height: 330px;
+border-radius: 30px 30px 90px 30px;
+}
+
+.hero-buttons {
+flex-direction: column;
+}
+
+.main-button {
+width: 100%;
+}
+
+.prices-grid,
+.gallery-grid,
+.days-grid,
+.form-grid {
+grid-template-columns: 1fr;
+}
+
+.full-width {
+grid-column: auto;
+}
+
+.price-content p {
+min-height: auto;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Animation By Manel -->
+
+<div id="intro">
+<div class="intro-content">
+<h1>By Manel</h1>
+
+<p>
+صالون تصفيف شعر للنساء فقط
+</p>
+
+<div class="loading">
+<span></span>
+</div>
+</div>
+</div>
+
+<!-- Menu supérieur -->
+
+<nav>
+<div class="logo">
+By <span>Manel</span>
+</div>
+
+<div class="nav-buttons">
+<button onclick="showPage('homePage')">
+الرئيسية
+</button>
+
+<button onclick="showPage('pricesPage')">
+الأسعار
+</button>
+
+<button onclick="showPage('availabilityPage')">
+المواعيد المتاحة
+</button>
+</div>
+</nav>
+
+<!-- Première page : histoire -->
+
+<main id="homePage" class="page active">
+
+<section class="hero">
+
+<div class="hero-text">
+
+<div class="women-only">
+🌸 صالون مخصص للنساء فقط
+</div>
+
+<h1>
+By <span>Manel</span>
+</h1>
+
+<h2>
+قصة بدأت بحب الجمال
+</h2>
+
+<p>
+بدأت قصة By Manel من شغف كبير بتصفيف الشعر
+والعناية بجمال المرأة.
+هدفنا هو توفير مكان نسائي هادئ وآمن، تشعر فيه
+كل سيدة بالراحة والخصوصية.
+نقدم قصات نسائية عصرية، صبغات، تسريحات مناسبات
+وعناية بالشعر باهتمام واحترافية.
+</p>
+
+<div class="hero-buttons">
+
+<button
+class="main-button"
+onclick="showPage('pricesPage')"
+>
+مشاهدة الأسعار
+</button>
+
+<button
+class="main-button"
+onclick="showPage('availabilityPage')"
+>
+معرفة المواعيد المتاحة
+</button>
+
+</div>
+</div>
+
+<div class="hero-image">
+<img
+src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
+alt="صالون تصفيف شعر نسائي"
+>
+</div>
+
+</section>
+
+<section class="small-gallery">
+
+<h2>
+بعض تسريحاتنا
+</h2>
+
+<div class="gallery-grid">
+
+<div class="gallery-item">
+<img
+src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=900&q=85"
+alt="تسريحة نسائية"
+>
+
+<div>
+تسريحة مناسبات — 2 500 DZD
+</div>
+</div>
+
+<div class="gallery-item">
+<img
+src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=900&q=85"
+alt="شعر مموج"
+>
+
+<div>
+بروشينغ مموج — 1 200 DZD
+</div>
+</div>
+
+<div class="gallery-item">
+<img
+src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=85"
+alt="تصفيف شعر نسائي"
+>
+
+<div>
+قص وتسريح — 1 500 DZD
+</div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<!-- Deuxième page : tarifs -->
+
+<main id="pricesPage" class="page">
+
+<div class="section-title">
+<h2>
+خدماتنا وأسعارنا
+</h2>
+
+<p>
+الأسعار بالدينار الجزائري وقد تختلف قليلاً
+حسب طول وكثافة الشعر.
+</p>
+</div>
+
+<div class="prices-grid">
+
+<article class="price-card">
+
+<img
+src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80"
+alt="قص الشعر النسائي"
+>
+
+<div class="price-content">
+
+<div class="price-top">
+<h3>
+قص الشعر النسائي
+</h3>
+
+<div class="price">
+1 200 DZD
+</div>
+</div>
+
+<p>
+اختيار القصة حسب شكل الوجه، قص احترافي
+ثم تجفيف وتسريح خفيف.
+</p>
+
+<button
+class="main-button"
+onclick="chooseService('قص الشعر النسائي - 1200 DZD')"
+>
+اختيار هذه الخدمة
+</button>
+
+</div>
+</article>
+
+<article class="price-card">
+
+<img
+src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80"
+alt="بروشينغ"
+>
+
+<div class="price-content">
+
+<div class="price-top">
+<h3>
+بروشينغ
+</h3>
+
+<div class="price">
+900 DZD
+</div>
+</div>
+
+<p>
+تجفيف وتصفيف الشعر بشكل ناعم أو مموج
+حسب اختيارك.
+</p>
+
+<button
+class="main-button"
+onclick="chooseService('بروشينغ - 900 DZD')"
+>
+اختيار هذه الخدمة
+</button>
+
+</div>
+</article>
+
+<article class="price-card">
+
+<img
+<img src="https://i.ibb.co/hx00vJvF/Fotolia-93404211-S.jpg" alt="صبغة الشعر">
+
+<div class="price-content">
+
+<div class="price-top">
+<h3>
+صبغة كاملة
+</h3>
+
+<div class="price">
+من 3 500 DZD
+</div>
+</div>
+
+<p>
+اختيار اللون المناسب، تطبيق الصبغة
+وعناية خفيفة بعد التلوين.
+</p>
+
+<button
+class="main-button"
+onclick="chooseService('صبغة كاملة - ابتداء من 3500 DZD')"
+>
+اختيار هذه الخدمة
+</button>
+
+</div>
+</article>
+
+<article class="price-card">
+
+<img
+src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80"
+alt="بالياج"
+>
+
+<div class="price-content">
+
+<div class="price-top">
+<h3>
+ميش أو بالياج
+</h3>
+
+<div class="price">
+من 5 000 DZD
+</div>
+</div>
+
+<p>
+تفتيح الشعر بدرجات متناسقة للحصول
+على نتيجة طبيعية وأنيقة.
+</p>
+
+<button
+class="main-button"
+onclick="chooseService('ميش أو بالياج - ابتداء من 5000 DZD')"
+>
+اختيار هذه الخدمة
+</button>
+
+</div>
+</article>
+
+<article class="price-card">
+
+<img
+src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80"
+alt="تسريحة مناسبة"
+>
+
+<div class="price-content">
+
+<div class="price-top">
+<h3>
+تسريحة مناسبة
+</h3>
+
+<div class="price">
+2 500 DZD
+</div>
+</div>
+
+<p>
+تسريحة أنيقة للحفلات والخطوبة
+مع تثبيت ولمسات نهائية.
+</p>
+
+<button
+class="main-button"
+onclick="chooseService('تسريحة مناسبة - 2500 DZD')"
+>
+اختيار هذه الخدمة
+</button>
+
+</div>
+</article>
+
+<article class="price-card">
+
+<img
+<img src="https://i.ibb.co/yF9SQSRc/illustration-de-dessin-anime-une-coiffeuse-mignonne-coupant-la-frange-un-gar-on-431039251.webp" alt="عناية بالشعر">
+>
+
+<div class="price-content">
+
+<div class="price-top">
+<h3>
+عناية بالشعر
+</h3>
+
+<div class="price">
+1 800 DZD
+</div>
+</div>
+
+<p>
+ماسك مغذٍ، تدليك فروة الرأس
+وتجفيف خفيف للشعر.
+</p>
+
+<button
+class="main-button"
+onclick="chooseService('عناية بالشعر - 1800 DZD')"
+>
+اختيار هذه الخدمة
+</button>
+
+</div>
+</article>
+
+</div>
+</main>
+
+<!-- Troisième page : disponibilités -->
+
+<main id="availabilityPage" class="page">
+
+<div class="section-title">
+<h2>
+المواعيد المتاحة
+</h2>
+
+<p>
+اختاري اليوم والوقت المناسبين لك.
+الحجز مخصص للنساء فقط.
+</p>
+</div>
+
+<div class="availability-container">
+
+<div class="days-grid">
+
+<div class="day-card">
+<strong>السبت</strong>
+<span class="available">
+09:00 - 18:00
+</span>
+</div>
+
+<div class="day-card">
+<strong>الأحد</strong>
+<span class="available">
+09:00 - 18:00
+</span>
+</div>
+
+<div class="day-card">
+<strong>الإثنين</strong>
+<span class="available">
+09:00 - 18:00
+</span>
+</div>
+
+<div class="day-card">
+<strong>الثلاثاء</strong>
+<span class="available">
+09:00 - 18:00
+</span>
+</div>
+
+<div class="day-card">
+<strong>الأربعاء</strong>
+<span class="available">
+09:00 - 18:00
+</span>
+</div>
+
+<div class="day-card">
+<strong>الخميس</strong>
+<span class="available">
+09:00 - 16:00
+</span>
+</div>
+
+<div class="day-card">
+<strong>الجمعة</strong>
+<span class="closed">
+مغلق
+</span>
+</div>
+
+</div>
+
+<div class="reservation-box">
+
+<h3>
+طلب موعد
+</h3>
+
+<form id="bookingForm">
+
+<div class="form-grid">
+
+<input
+id="clientName"
+type="text"
+placeholder="الاسم الكامل"
+required
+>
+
+<input
+id="clientPhone"
+type="tel"
+placeholder="رقم الهاتف"
+required
+>
+
+<select
+id="serviceSelect"
+class="full-width"
+required
+>
+<option value="">
+اختاري الخدمة
+</option>
+
+<option>
+قص الشعر النسائي - 1200 DZD
+</option>
+
+<option>
+بروشينغ - 900 DZD
+</option>
+
+<option>
+صبغة كاملة - ابتداء من 3500 DZD
+</option>
+
+<option>
+ميش أو بالياج - ابتداء من 5000 DZD
+</option>
+
+<option>
+تسريحة مناسبة - 2500 DZD
+</option>
+
+<option>
+عناية بالشعر - 1800 DZD
+</option>
+</select>
+
+<input
+id="bookingDate"
+type="date"
+required
+>
+
+<input
+id="bookingTime"
+type="time"
+required
+>
+
+<button
+class="main-button full-width"
+type="submit"
+>
+تأكيد طلب الموعد
+</button>
+
+</div>
+
+<div
+class="confirmation"
+id="confirmation"
+></div>
+
+</form>
+</div>
+</div>
+
+</main>
+
+<footer>
+© 2026
+<span>By Manel</span>
+— صالون تصفيف شعر مخصص للنساء فقط
+</footer>
+
+<script>
+const intro =
+document.getElementById("intro");
+
+const bookingDate =
+document.getElementById("bookingDate");
+
+const serviceSelect =
+document.getElementById("serviceSelect");
+
+const bookingForm =
+document.getElementById("bookingForm");
+
+const confirmation =
+document.getElementById("confirmation");
+
+/* Fermer l'animation après 2,7 secondes */
+
+window.addEventListener("load", function () {
+setTimeout(function () {
+intro.classList.add("hide");
+}, 2700);
+});
+
+/* Changer de page */
+
+function showPage(pageId) {
+const pages =
+document.querySelectorAll(".page");
+
+pages.forEach(function (page) {
+page.classList.remove("active");
+});
+
+document
+.getElementById(pageId)
+.classList.add("active");
+
+window.scrollTo({
+top: 0,
+behavior: "smooth"
+});
+}
+
+/* Choisir une prestation */
+
+function chooseService(serviceName) {
+showPage("availabilityPage");
+
+serviceSelect.value = serviceName;
+}
+
+/* Interdire les anciennes dates */
+
+const today =
+new Date().toISOString().split("T")[0];
+
+bookingDate.min = today;
+
+/* Formulaire */
+
+bookingForm.addEventListener(
+"submit",
+function (event) {
+
+event.preventDefault();
+
+const name =
+document
+.getElementById("clientName")
+.value;
+
+const phone =
+document
+.getElementById("clientPhone")
+.value;
+
+const service =
+serviceSelect.value;
+
+const date =
+bookingDate.value;
+
+const time =
+document
+.getElementById("bookingTime")
+.value;
+
+confirmation.innerHTML =
+"✅ شكراً <strong>" +
+name +
+"</strong>، تم تسجيل طلبك لخدمة " +
+"<strong>" +
+service +
+"</strong> يوم <strong>" +
+date +
+"</strong> على الساعة <strong>" +
+time +
+"</strong>.<br>" +
+"سيتم التواصل معك على الرقم " +
+"<strong>" +
+phone +
+"</strong>.";
+
+confirmation.style.display = "block";
+}
+);
+</script>
+
+</body>
+</html>
